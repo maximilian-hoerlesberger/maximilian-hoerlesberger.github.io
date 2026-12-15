@@ -1,6 +1,6 @@
 # Portfolio von Maximilian Hörlesberger
 
-Statische Portfolio-Website mit einer Startseite und der direkt verlinkbaren Unterseite `ebcl-zertifikat/`.
+Statische Portfolio-Website mit einer Startseite und den direkt verlinkbaren Unterseiten `ebcl-zertifikat/` und `projektmanagement/`.
 
 ## Veröffentlichen mit GitHub Pages
 
@@ -17,4 +17,6 @@ Die fertige Projektseite liegt unter der vom Pages-Bereich bestätigten Website-
 
 Mehrere hochgeladene Dokumente bescheinigen dieselbe Qualifikation mit unterschiedlichen Zertifikatsnummern oder Ausstellungsdaten. Pro Qualifikation wird nur eine Version verwendet. Bei den Modulen sind dies die am 09.12.2026 ausgestellten Nachweise. Beim Gesamtzertifikat wurde die Version mit der Zertifikatsnummer 202500013076-AC verwendet; ihr Ausstellungsdatum ist der 01.10.2024.
 
-Die Original-PDFs sind unverändert. Der vollständige Lebenslauf, seine Kontaktdaten und sein Foto sind nicht Bestandteil dieser Website.
+Die EBC*L-Original-PDFs sind unverändert. Die Projektmanagement-Unterlagen enthalten das IPMA-Level-D-Zertifikat und die Ergebnisbestätigung in einem zweitseitigen PDF. In der öffentlichen Ergebnisbestätigung ist die Privatanschrift ausgeblendet; Prüfungsdaten und Zertifikatsangaben bleiben sichtbar.
+
+Die Startseite enthält das ausdrücklich angeforderte Porträt sowie berufliche Angaben zu Studium, Schwerpunkten, Praxis und Sprachen. Zusätzliche private Profilangaben wie Geburtsdatum, Wohnorte und Nationalität werden auf der Startseite nicht veröffentlicht. Der vollständige Lebenslauf und seine Kontaktdaten sind nicht Bestandteil dieser Website.
