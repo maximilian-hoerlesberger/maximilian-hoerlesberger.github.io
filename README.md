@@ -1,22 +1,21 @@
 # Portfolio von Maximilian Hörlesberger
 
-Statische Portfolio-Website mit einer Startseite und den direkt verlinkbaren Unterseiten `ebcl-zertifikat/` und `projektmanagement/`.
+Statische, responsive Website für GitHub Pages. Alle internen Links sind relativ.
 
-## Veröffentlichen mit GitHub Pages
+## Struktur
 
-Die Dateien im Hauptverzeichnis eines öffentlichen Repositorys ablegen. Unter **Settings → Pages → Build and deployment** als Quelle **Deploy from a branch**, als Branch **main** und als Ordner **/(root)** wählen und speichern. Es ist kein Build und keine zusätzliche Installation erforderlich.
+- `index.html`: Profil, ausgewählte Studienprojekte und Qualifikationen
+- `studienprojekte/`: neun Projekte in einer kuratierten Reihenfolge
+- `ebcl-zertifikat/` und `projektmanagement/`: bestehende Zertifikate
+- `dokumente/`: öffentliche Projektunterlagen
+- `assets/videos/`: komprimierte H.264/AAC-Prototypen mit Fast Start
 
-Die fertige Projektseite liegt unter der vom Pages-Bereich bestätigten Website-Adresse mit dem Zusatz `/ebcl-zertifikat/`. Diese Adresse vor dem Einfügen in den Lebenslauf überprüfen. Die Verzeichnisnamen anschließend beibehalten, damit bestehende Bewerbungslinks gültig bleiben.
+YouTube-Videos werden erst nach einem Klick eingebettet. Für jeden Player bleibt ein direkter Link zu YouTube sichtbar. Projektbilder können per Tastatur und Maus in einer Großansicht geöffnet werden. Ohne JavaScript funktionieren Links und native Videoplayer weiter.
 
-## Enthaltene Nachweise
+## Öffentliche Dokumentfassungen
 
-- EBC*L Betriebswirtschaft: ein Gesamtzertifikat mit zwei Seiten.
-- Bilanz und Kennzahlen-Analyse: ein Modulnachweis.
-- Kosten- und Investitionsrechnung: ein Modulnachweis.
-- Wirtschaftsrecht und Finanzwissen: ein Modulnachweis.
+Der englische Joyn-Pitch enthält die inhaltlichen Folien; die Team-Kontaktfolie und zwei nur aus eingebetteten Videos bestehende Folien sind aus der PDF-Fassung entfernt. Die zugehörigen Videodemos sind auf der Projektseite eingebunden. Die interne To-do-Liste ist nicht veröffentlicht.
 
-Mehrere hochgeladene Dokumente bescheinigen dieselbe Qualifikation mit unterschiedlichen Zertifikatsnummern oder Ausstellungsdaten. Pro Qualifikation wird nur eine Version verwendet. Bei den Modulen sind dies die am 09.12.2026 ausgestellten Nachweise. Beim Gesamtzertifikat wurde die Version mit der Zertifikatsnummer 202500013076-AC verwendet; ihr Ausstellungsdatum ist der 01.10.2024.
+Für die NÖN ist ein Designauszug veröffentlicht. Interne Zahlen aus der vollständigen Ausarbeitung sind nicht enthalten. Das Streaming-Paper enthält die Originalarbeit mit einer öffentlichen Titelseite ohne Matrikelnummern und persönliche Studierenden-E-Mail-Adressen. Pirate Radio liegt als überarbeitete englische Portfolio-Kurzfassung in PDF und Word vor. Entwürfe, Prototypen und studentische Konzepte sind als solche gekennzeichnet.
 
-Die EBC*L-Original-PDFs sind unverändert. Die Projektmanagement-Unterlagen enthalten das IPMA-Level-D-Zertifikat und die Ergebnisbestätigung in einem zweitseitigen PDF. In der öffentlichen Ergebnisbestätigung ist die Privatanschrift ausgeblendet; Prüfungsdaten und Zertifikatsangaben bleiben sichtbar.
-
-Die Startseite enthält das ausdrücklich angeforderte Porträt sowie berufliche Angaben zu Studium, Schwerpunkten, Praxis und Sprachen. Zusätzliche private Profilangaben wie Geburtsdatum, Wohnorte und Nationalität werden auf der Startseite nicht veröffentlicht. Der vollständige Lebenslauf und seine Kontaktdaten sind nicht Bestandteil dieser Website.
+Ein nichtöffentlicher SharePoint-Verweis ist aus dem öffentlichen Stars-vs.-Strangers-PDF entfernt. Die gerenderten Seiten bleiben identisch.
