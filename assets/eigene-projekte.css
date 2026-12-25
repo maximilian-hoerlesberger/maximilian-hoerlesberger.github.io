@@ -1,85 +1,200 @@
-/* Homepage artwork is local. The selected Instagram post opens in a native dialog. */
+/* Compact entry points on the portfolio overview. */
 #eigene-projekte {
   border-top: 1px solid var(--line);
-  padding-block: 38px 56px;
+  padding-block: 38px 52px;
 }
-.personal-channels {
+#eigene-projekte .section-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.channel-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(26px, 3.5vw, 48px);
+  gap: 24px;
 }
-.personal-channel {
-  min-width: 0;
+.channel-link {
   display: flex;
-  flex-direction: column;
-  scroll-margin-top: 28px;
+  align-items: center;
+  gap: clamp(16px,2.2vw,28px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding-right: clamp(14px,2.2vw,28px);
+  background: var(--paper);
+  font-size: .94rem;
+  color: var(--green);
+  text-decoration: none;
+  scroll-margin-top: 24px;
 }
-.personal-heading {
+.channel-link img {
+  flex: none;
+  width: clamp(99px,13vw,164px);
+  border-radius: 9px 0 0 9px;
+}
+.channel-link strong {
+  display: block;
+  font-size: clamp(1.3rem,2vw,1.65rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.channel-link > svg { margin-left: auto; flex: none; }
+.channel-link:hover { border-color: #9fb6a9; background: var(--tint); }
+@media (max-width: 700px) {
+  #eigene-projekte { padding-block: 30px 36px; }
+  .channel-links { grid-template-columns: 1fr; gap: 14px; }
+  .channel-link img { width: clamp(90px,25vw,140px); }
+}
+@media (max-width: 380px) {
+  .practice-teaser .text-link { white-space: normal; }
+  .practice-teaser .brand-stack a { gap: 10px; }
+  .practice-teaser .brand-stack img { max-width: 55%; }
+  .channel-link { font-size: .84rem; gap: 12px; }
+  .channel-link > svg { width: 18px; }
+}
+
+/* The square photo and both portrait reels share a baseline. */
+.personal-intro {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 14px 28px;
+  padding-block: clamp(38px,5vw,68px) clamp(26px,3vw,44px);
 }
-.personal-heading h3 {
-  font-size: 1.4rem;
-  letter-spacing: -.035em;
-  line-height: 1.25;
+.personal-intro h1 {
+  font-size: clamp(2.15rem, 5vw, 4.2rem);
   margin: 0;
 }
-.personal-channel p {
-  margin: 6px 0 18px;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.personal-profile, .personal-original {
+.personal-intro h1 span { display: inline; }
+.personal-intro nav { display: flex; gap: 24px; }
+.personal-intro nav a, .personal-profile, .personal-original {
+  color: var(--green);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
   font-size: .94rem;
   font-weight: 600;
+  min-height: 34px;
   text-decoration: none;
-  white-space: nowrap;
 }
+.personal-intro nav a { border-bottom: 1px solid #aebfb4; }
+.personal-intro nav a:hover { border-color: var(--green-dark); }
+.personal-intro nav a::after { content: '↓'; font-size: 1.12rem; }
 .personal-profile:hover, .personal-original:hover { text-decoration: underline; }
-.personal-posts {
-  margin-top: auto;
+.channel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(5px, .7vw, 9px);
+  grid-template-columns: minmax(175px, 20%) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(24px, 3.2vw, 42px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(36px,4vw,54px);
+  scroll-margin-top: 8px;
+}
+.channel-copy h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem,2.6vw,2.15rem);
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.channel-copy p {
+  margin: 15px 0 0;
+  color: var(--muted);
+  text-wrap: pretty;
+  line-height: 1.65;
+}
+.personal-posts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(10px,1.3vw,18px);
+}
+#motorrad .personal-posts {
+  grid-template-columns: minmax(0,16fr) repeat(2,minmax(0,9fr));
 }
 .personal-post {
   position: relative;
   display: block;
+  min-width: 0;
   background: var(--paper);
   aspect-ratio: 9 / 16;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
+  isolation: isolate;
 }
+.personal-post[data-carousel] { aspect-ratio: 1; }
 .personal-post img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.personal-post span {
+.post-action {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  color: #fff;
-  background: #101a18a6;
-  width: 29px;
-  height: 29px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+  bottom: 13px;
+  left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ffffff3d;
+  border-radius: 30px;
+  padding: 6px 11px;
+  color: white;
+  background: #101a18d6;
+  font-size: .825rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
 }
-.personal-post svg { width: 16px; height: 16px; }
+.post-action svg { width: 15px; height: 15px; }
+.personal-post[data-external] svg { width: 12px; height: 12px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .personal-post img { transition: transform .24s; }
-  .personal-post:hover img { transform: scale(1.035); }
-  .personal-post:hover span { background: var(--green-dark); }
+  .personal-post img, .channel-link > svg { transition: transform .22s; }
+  .personal-post:hover img { transform: scale(1.023); }
+  .personal-post:hover .post-action { background: var(--green-dark); }
+  .channel-link:hover > svg { transform: translateX(4px); }
 }
+@media (max-width: 920px) {
+  .channel { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .channel-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px; }
+  .channel-copy h2 { margin: 0; }
+  .channel-copy p { margin: 0; width: 100%; }
+  .personal-profile { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .personal-intro { display: block; padding-block: 36px 22px; }
+  .personal-intro h1 { font-size: clamp(2rem, 10.1vw, 3.1rem); }
+  .personal-intro nav { margin-top: 12px; }
+  .channel { padding-block: 30px; gap: 16px; }
+  .channel-copy p { font-size: .965rem; }
+  .personal-post { border-radius: 7px; }
+  .post-action { bottom: 8px; left: 8px; padding: 5px 9px; font-size: .78rem; }
+  #motorrad .personal-posts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .personal-post[data-carousel] { grid-column: 1/-1; }
+  /* The two external posts share one column next to the playable clip. */
+  #gym .personal-posts {
+    grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+    gap: 7px;
+  }
+  #gym .personal-post:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+  #gym .personal-post:last-child img { position: absolute; inset: 0; }
+  .personal-post[data-external] .post-action {
+    left: 4px;
+    bottom: 5px;
+    padding: 5px 6px;
+    gap: 3px;
+    font-size: clamp(.625rem, 2.95vw, .78rem);
+  }
+  .personal-post[data-external] svg { width: 10px; height: 10px; }
+}
+
+/* Full-size viewer */
 html:has(.personal-viewer) { scrollbar-gutter: stable; }
 body:has(.personal-viewer[open]) { overflow: hidden; }
 .personal-viewer {
@@ -142,7 +257,7 @@ body:has(.personal-viewer[open]) { overflow: hidden; }
   max-height: calc(100dvh - 80px);
   background: var(--paper);
 }
-.personal-media iframe, .personal-cover {
+.personal-media iframe, .personal-cover, .personal-media video {
   display: block;
   border: 0;
   width: 100%;
@@ -173,22 +288,12 @@ body:has(.personal-viewer[open]) { overflow: hidden; }
 }
 .personal-cover svg { width: 17px; height: 17px; }
 .personal-cover:hover span { background: var(--tint); }
-@media (max-width: 760px) {
-  #eigene-projekte { padding-block: 30px 42px; }
-  .personal-channels { grid-template-columns: 1fr; gap: 32px; }
-  .personal-channel p { margin-bottom: 14px; }
+.personal-media video { background: #101a18; object-fit: contain; }
+.personal-viewer.show-carousel {
+  width: min(525px, max(340px, 70dvh), 100% - 16px);
 }
-@media (max-width: 440px), (min-width: 761px) and (max-width: 950px) {
-  .personal-post span { width: 23px; height: 23px; top: 5px; right: 5px; }
-  .personal-post svg { width: 13px; height: 13px; }
-  .personal-post { border-radius: 6px; }
-}
-@media (max-width: 380px) {
-  .practice-teaser .text-link { white-space: normal; }
-  .practice-teaser .brand-stack a { gap: 10px; }
-  .practice-teaser .brand-stack img { max-width: 55%; }
-}
+.show-carousel .personal-media { aspect-ratio: 1 / 1.5; }
 @media print {
-  .personal-channel { break-inside: avoid; }
-  .personal-viewer, .personal-post span { display: none; }
+  .channel { break-inside: avoid; }
+  .personal-viewer, .post-action, .personal-intro nav { display: none; }
 }

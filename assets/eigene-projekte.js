@@ -11,15 +11,27 @@
   let group = [];
   let current = 0;
 
+  function clearMedia() {
+    const video = media.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    media.replaceChildren();
+  }
+
   function display(index) {
+    clearMedia();
     current = (index + group.length) % group.length;
     const link = group[current];
     count.textContent = (current + 1) + ' / ' + group.length;
+    viewer.classList.toggle('show-carousel', link.hasAttribute('data-carousel'));
 
     // Some reels only offer “Watch on Instagram”. Keep those covers in their
     // original aspect ratio and link straight to the reel.
-    if (!link.hasAttribute('data-embed')) {
-      const profile = link.closest('.personal-channel').querySelector('.personal-profile');
+    if (link.hasAttribute('data-external')) {
+      const profile = link.closest('.channel').querySelector('.personal-profile');
       original.href = profile.href;
       original.setAttribute('aria-label', profile.getAttribute('aria-label'));
       instagramLabel.textContent = profile.textContent.trim();
@@ -41,6 +53,20 @@
     original.href = link.href;
     instagramLabel.textContent = 'Instagram';
     original.setAttribute('aria-label', 'Originalbeitrag auf Instagram öffnen');
+    if (link.dataset.video) {
+      const video = document.createElement('video');
+      video.setAttribute('aria-label', link.dataset.title);
+      video.poster = link.querySelector('img').src;
+      video.controls = true;
+      video.playsInline = true;
+      video.src = link.dataset.video;
+      media.append(video);
+      // Play only after a click or keyboard selection. Keep the controls
+      // visible on browsers that require another tap to start playback.
+      video.play().catch(() => {});
+      return;
+    }
+
     const frame = document.createElement('iframe');
     frame.title = link.dataset.title + ' – Instagram';
     frame.src = new URL('embed/', link.href).href;
@@ -52,14 +78,15 @@
   for (const strip of document.querySelectorAll('.personal-posts')) {
     const posts = [...strip.querySelectorAll('.personal-post')];
     posts.forEach((post, index) => {
+      if (post.hasAttribute('data-external')) return;
       post.setAttribute('aria-haspopup', 'dialog');
       post.setAttribute('aria-controls', viewer.id);
       post.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
         group = posts;
-        display(index);
         viewer.showModal();
+        display(index);
       });
     });
   }
@@ -68,7 +95,7 @@
   viewer.querySelector('.personal-next').addEventListener('click', () => display(current + 1));
   viewer.querySelector('.personal-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.tagName === 'VIDEO' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft') display(current - 1);
     if (event.key === 'ArrowRight') display(current + 1);
   });
@@ -78,5 +105,5 @@
     if (event.clientX < b.left || event.clientX > b.right ||
         event.clientY < b.top || event.clientY > b.bottom) viewer.close();
   });
-  viewer.addEventListener('close', () => media.replaceChildren());
+  viewer.addEventListener('close', clearMedia);
 })();
